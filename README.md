@@ -15,7 +15,7 @@ Status: works on most static pages, SPAs (via Playwright), and emits both struct
 ```bash
 git clone git@github.com:Raccoon254/fastparse.git
 cd fastparse
-npm install
+pnpm install
 node bin/fastparse.js https://en.wikipedia.org/wiki/Web_scraping
 ```
 
@@ -67,7 +67,7 @@ Errors come out as `ExtractError` with a stable `code` (`invalid-url`, `invalid-
 ### 3. As an HTTP server
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 Then hit it:
@@ -242,8 +242,8 @@ bin/
 The renderer is opt-in by virtue of having Playwright installed:
 
 ```bash
-npm install playwright
-npx playwright install chromium
+pnpm add playwright
+pnpm dlx playwright install chromium
 ```
 
 After that, fastparse will automatically use chromium for any page whose
@@ -256,11 +256,11 @@ with it, the rendered article comes out cleanly.
 ## Tests
 
 ```bash
-npm test                  # unit + integration
-npm run test:unit         # pure functions and small mocks, no network
-npm run test:integration  # spins up local HTTP servers + Fastify inject()
-npm run test:e2e          # real Playwright against a local SPA fixture
-npm run test:coverage     # unit + integration with V8 coverage, gated at 100%
+pnpm test                  # unit + integration
+pnpm run test:unit         # pure functions and small mocks, no network
+pnpm run test:integration  # spins up local HTTP servers + Fastify inject()
+pnpm run test:e2e          # real Playwright against a local SPA fixture
+pnpm run test:coverage     # unit + integration with V8 coverage, gated at 100%
 ```
 
 195 unit + integration tests, 2 e2e, 100% line / branch / function coverage on `src/`. CI runs lint → unit → integration → coverage gate + e2e (Playwright) + smoke (real HTTP boot) on Node 20 and 22.
@@ -309,7 +309,7 @@ Defaults live in `src/config/index.js` and can be overridden either by passing a
 FASTPARSE_STORAGE_DIR=/var/lib/fastparse \
 FASTPARSE_STORAGE_FORMATS=markdown \
 FASTPARSE_LIMIT_RPS=2 \
-npm start
+pnpm start
 ```
 
 Storage failures are logged and swallowed — a disk problem will never break a `/extract` response.
